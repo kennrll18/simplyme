@@ -1,0 +1,32 @@
+.dropzone {
+  border: dashed #eeeeee;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border-width: 2px;
+  border-radius: 2px;
+  background-color: #fafafa;
+  color: #bdbdbd;
+  outline: none;
+  transition: border 0.24s ease-in-out;
+  margin: 20px 0px;
+}
+
+.flex-center {
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+}
+.drawer-header {
+  margin-top: 30px;
+  margin-left: -10px;
+  display: flex;
+}
+.drawer-header .header-text {
+  flex: 1;
+  line-height: 40px;
+  text-align: center;
+  margin-left: -70px;
+}

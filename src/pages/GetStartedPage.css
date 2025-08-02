@@ -1,0 +1,46 @@
+.photoWrapper {
+  display: flex;
+  justify-content: left;
+}
+.avatarWrapper {
+  display: flex;
+  width: 100px;
+}
+.avatarWrapper .lgAvatar {
+  font-size: 30px;
+  height: 75px;
+  width: 75px;
+}
+.lgAvatar:hover {
+  opacity: 0.5;
+  cursor: pointer;
+}
+.photoText {
+  flex: 1;
+}
+.photoText .grayText {
+  margin-top: 10px;
+}
+.bioWrapper {
+  position: relative;
+  margin-top: 20px;
+}
+.bioLabel {
+  text-align: center;
+  width: 40px;
+  /* background: rgb(243 242 242); */
+  left: 11px;
+  top: -10px;
+  position: absolute;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.6);
+}
+.bioLabel .box {
+  background: rgb(243 242 242);
+  height: 10px;
+  margin-top: 1px;
+}
+.bioLabel .text {
+  margin-top: -11px;
+}

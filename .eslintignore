@@ -1,0 +1,7 @@
+.husky
+.vscode
+build
+dist
+node_modules
+public 
+public/scripts/*

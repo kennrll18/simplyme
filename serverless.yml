@@ -1,0 +1,157 @@
+service: worldmeetname-website
+plugins:
+  - serverless-s3-sync
+custom:
+  siteName: worldmeetname.com
+  websiteBucket: ${self:custom.siteName}-website
+  hostedZoneName: worldmeetname.com
+  aliasHostedZoneId: Z2FDTNDATAQYW2 # us-east-1
+  aliasDNSName: worldmeetname.com
+  cert: arn:aws:acm:us-east-1:378789615115:certificate/0827d6b8-58a4-4546-8f7a-157c0b3da16e
+  s3Sync:
+    - bucketName: ${self:custom.websiteBucket}
+      localDir: build
+
+provider:
+  name: aws
+  region: us-east-1
+  runtime: nodejs18.x
+
+resources:
+  Resources:
+    FrontPageWebsiteBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        AccessControl: Private
+        BucketName: ${self:custom.websiteBucket}
+    FrontPageWebsiteBucketPolicy:
+      Type: AWS::S3::BucketPolicy
+      Properties:
+        Bucket:
+          Ref: FrontPageWebsiteBucket
+        PolicyDocument:
+          Statement:
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource:
+                Fn::Join:
+                  - /
+                  - - Fn::GetAtt:
+                        - FrontPageWebsiteBucket
+                        - Arn
+                    - '*'
+              Principal:
+                CanonicalUser:
+                  Fn::GetAtt:
+                    - FrontPageWebsiteOriginAccessIdentity
+                    - S3CanonicalUserId
+    FrontPageWebsiteOriginAccessIdentity:
+      Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
+      Properties:
+        CloudFrontOriginAccessIdentityConfig:
+          Comment: Origin Access Identity to Access Website Bucket
+    FrontPageCloudFront:
+      Type: AWS::CloudFront::Distribution
+      DependsOn:
+        - FrontPageWebsiteBucket
+      Properties:
+        DistributionConfig:
+          CNAMEs:
+            - ${self:custom.siteName}
+          Aliases:
+            - ${self:custom.siteName}
+          Origins:
+            - DomainName:
+                Fn::GetAtt:
+                  - FrontPageWebsiteBucket
+                  - DomainName
+              Id: S3Origin
+              S3OriginConfig:
+                OriginAccessIdentity:
+                  Fn::Join:
+                    - /
+                    - - origin-access-identity
+                      - cloudfront
+                      - Ref: FrontPageWebsiteOriginAccessIdentity
+
+          CustomErrorResponses:
+            - ErrorCachingMinTTL: 0
+              ErrorCode: 403
+              ResponseCode: 200
+              ResponsePagePath: /index.html
+            - ErrorCode: 404
+              ResponseCode: 200
+              ResponsePagePath: /index.html
+          DefaultCacheBehavior:
+            AllowedMethods:
+              - GET
+              - HEAD
+            Compress: true
+            ForwardedValues:
+              QueryString: true
+              Cookies:
+                Forward: none
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+          Comment: simplyme website in s3
+          DefaultRootObject: index.html
+          Enabled: true
+          HttpVersion: http2
+          PriceClass: PriceClass_100
+          ViewerCertificate:
+            AcmCertificateArn: ${self:custom.cert}
+            # IamCertificateId:
+            MinimumProtocolVersion: TLSv1.1_2016
+            SslSupportMethod: sni-only
+            # IamCertificateId:
+
+    # FrontPageDNSName:
+    #   Type: AWS::Route53::RecordSetGroup
+    #   Properties:
+    #     HostedZoneName: ${self:custom.siteName}
+    #     RecordSets:
+    #       - Name: ${self:custom.siteName}
+    #         Type: A
+    #         AliasTarget:
+    #           # HostedZoneId:
+    #           DNSName:
+    #             Fn::GetAtt:
+    #               - FrontPageCloudFront
+    #               - DomainName
+    FrontPageDNSName:
+      Type: AWS::Route53::RecordSet
+      DependsOn: FrontPageCloudFront
+      Properties:
+        AliasTarget:
+          DNSName:
+            Fn::GetAtt:
+              - FrontPageCloudFront
+              - DomainName
+          HostedZoneId: ${self:custom.aliasHostedZoneId}
+          # For CloudFront, HostedZoneId is always Z2FDTNDATAQYW2, see:
+          # https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-aliastarget.html#cfn-route53-aliastarget-hostedzoneid
+        # HostedZoneId is for ID for 'code200.dev.'; In theory its valid to use `HostedZoneName` OR `HostedZoneId`
+        # but in practice the recordset always failed to create if I used `HostedZoneName`
+        HostedZoneName: ${self:custom.hostedZoneName}.
+        # HostedZoneId: ZABCDEFGHIJK5M
+        Name: ${self:custom.siteName}
+        Type: 'A'
+    FrontPageDNSName2:
+      Type: AWS::Route53::RecordSet
+      DependsOn: FrontPageCloudFront
+      Properties:
+        AliasTarget:
+          DNSName:
+            Fn::GetAtt:
+              - FrontPageCloudFront
+              - DomainName
+          HostedZoneId: ${self:custom.aliasHostedZoneId}
+          # For CloudFront, HostedZoneId is always Z2FDTNDATAQYW2, see:
+          # https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-aliastarget.html#cfn-route53-aliastarget-hostedzoneid
+        # HostedZoneId is for ID for 'code200.dev.'; In theory its valid to use `HostedZoneName` OR `HostedZoneId`
+        # but in practice the recordset always failed to create if I used `HostedZoneName`
+        HostedZoneName: ${self:custom.hostedZoneName}.
+        # HostedZoneId: ZABCDEFGHIJK5M
+        Name: ${self:custom.siteName}
+        Type: 'AAAA'

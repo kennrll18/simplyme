@@ -1,0 +1,14 @@
+.signUpLink a,
+.signInLinks a {
+  font-size: 12px;
+}
+.signInLinks {
+  margin-bottom: 20px;
+}
+.signUpLink {
+  text-align: center;
+}
+.signInButton {
+  margin-top: 10px !important;
+  background: #807e7e !important;
+}

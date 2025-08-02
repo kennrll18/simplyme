@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  text-align: left;
+}
+.header .icon {
+  width: 30px;
+  display: flex;
+}
+.header .title {
+  flex: 1;
+  display: flex;
+}

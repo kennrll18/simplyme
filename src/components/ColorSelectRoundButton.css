@@ -1,0 +1,9 @@
+.colorSelectRoundButton {
+  height: 44px;
+  width: 44px;
+  border-radius: 25px;
+}
+
+.colorSelectRoundButton.active {
+  border: 2px solid black;
+}

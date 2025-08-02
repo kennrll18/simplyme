@@ -1,0 +1,51 @@
+.expandReachPage .listItem {
+  border-bottom: solid thin #ccc !important;
+  padding: 2px 2px !important;
+  margin: 0px 0px 0px 40px !important;
+  height: 40px;
+  color: rgb(172, 172, 172);
+}
+.expandReachPage .wrapperLinks {
+  border-radius: 7px;
+}
+.listItem.last {
+  border-bottom: none !important;
+}
+.expandReachPage .listItemText {
+  font-size: 14px !important;
+  margin-left: -16px;
+}
+.expandReachPage .listIcon {
+  color: rgb(172, 172, 172);
+  margin-left: -20px;
+}
+.expandReachPage .listItem.visible,
+.expandReachPage .listIcon.visible {
+  color: black;
+}
+.listItem:last-of-type {
+  /* border-bottom: none !important; */
+}
+.expandReachPage .listItemText .wrapper {
+  display: flex;
+  text-align: left;
+  vertical-align: middle;
+  /* margin-top: 10px; */
+  align-items: center;
+}
+.expandReachPage .listItemText .wrapper .text {
+  flex: 1;
+  align-items: center;
+  display: flex;
+}
+.expandReachPage .listItemText .wrapper .icon {
+  align-items: center;
+  display: flex;
+}
+.expandReachPage .tikTokIcon {
+  /* color: rgb(172, 172, 172) !important; */
+  height: 24px;
+}
+.hidden {
+  display: none;
+}

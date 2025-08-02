@@ -1,0 +1,53 @@
+.profile .cardItem {
+  /* background: gray; */
+  color: white;
+  height: 180px;
+  /* padding: 10px;
+  padding-left: 20px; */
+  position: relative;
+  border-radius: 20px;
+  /* z-index: 1300; */
+  max-width: 320px;
+  min-width: 300px;
+  margin: 0 auto;
+}
+.cardItem {
+  /* background: gray; */
+  border-radius: 20px;
+  color: white;
+  height: 180px;
+  padding: 10px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.upperCard {
+  height: 60%;
+  display: flex;
+  text-align: left;
+}
+.qrimage {
+  border-radius: 10px;
+}
+
+.bottomCard {
+  text-align: left;
+  align-items: center;
+  display: flex;
+  height: 38%;
+}
+.cardName {
+  font-size: 20px;
+}
+
+.cardCompany {
+  font-size: 12px;
+}
+.cardPosition {
+  font-size: 10px;
+}
+.edit-button {
+  margin-right: 5px !important;
+  margin-top: 30px !important;
+  color: gray !important;
+}

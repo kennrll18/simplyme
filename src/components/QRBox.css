@@ -1,0 +1,22 @@
+.expand-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  padding: 8px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.expand-button:hover {
+  transform: scale(1.1);
+}
+
+.expand-icon {
+  font-size: 18px;
+  margin-bottom: 2px;
+}

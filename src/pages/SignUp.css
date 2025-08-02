@@ -1,0 +1,22 @@
+.grayText {
+  color: gray;
+  text-align: left !important;
+  font-size: 10px !important;
+}
+.signUpText {
+  font-size: 12px !important;
+  text-align: center;
+  margin-top: 20px;
+  padding: 0px 70px;
+}
+.Button.signUpButton {
+  margin-top: 10px !important;
+}
+.passwordInfo {
+  padding: 0px 25px;
+}
+.signInText {
+  text-align: center;
+  font-size: 14px !important;
+  color: rgb(33, 53, 71) !important;
+}

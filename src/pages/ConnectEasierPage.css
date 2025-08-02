@@ -1,0 +1,28 @@
+.title {
+  font-size: 14px;
+  padding-left: 5px;
+}
+.wrapper {
+  padding-top: 15px;
+  padding-left: 15px;
+  border-radius: 12px;
+}
+.visibleWrapper {
+  display: flex;
+  border-bottom: solid thin #ccc !important;
+}
+.textWrapper {
+  flex: 1;
+  margin-top: 8px;
+}
+.fieldWrapper {
+  display: flex;
+  margin-left: -10px;
+}
+.fieldWrapper.phone {
+  margin-left: 0px;
+}
+.fieldWrapper ::before,
+.fieldWrapper ::after {
+  border-bottom: none;
+}

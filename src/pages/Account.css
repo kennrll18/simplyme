@@ -1,0 +1,27 @@
+.editProfile {
+  width: 100%;
+  max-width: 544px;
+  margin: 0 auto;
+  /* padding-top: 20px; */
+}
+.swiper-slide-active .cardItem {
+  opacity: 1;
+  width: 300px;
+  margin: auto;
+}
+.swiper-slide-prev .cardItem,
+.swiper-slide-next .cardItem {
+  opacity: 0.5;
+  height: 150px !important;
+  margin-top: 15px;
+  margin-left: -20px !important;
+}
+.swiper-slide-prev .cardItem {
+  margin-right: -20px !important;
+}
+.carousel.hidden {
+  display: none;
+}
+.qrimage {
+  border-radius: 20px;
+}

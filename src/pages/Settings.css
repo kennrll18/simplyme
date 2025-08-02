@@ -1,0 +1,56 @@
+.settingsPage {
+  color: black;
+  font-size: 12px;
+  font-family: Light, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif !important;
+}
+/* .settingHeader {
+
+} */
+.listItem {
+  border-bottom: solid thin #ccc !important;
+  padding: 2px 10px !important;
+  margin: 0px 0px 0px 10px !important;
+  height: 40px;
+}
+.listItem.last {
+  border-bottom: none !important;
+}
+.listItemText {
+  font-size: 12px !important;
+}
+.listIcon {
+  min-width: 35px !important;
+}
+.logout,
+.cardsSettings,
+.settingsList {
+  border-radius: 10px !important;
+}
+.cardsSettings {
+  margin-top: 20px;
+}
+.settingsPage .cardItem {
+  height: 80px;
+  width: 140px;
+  padding: 7px;
+  border-radius: 8px;
+}
+.settingsPage .cardType {
+  font-size: 8px;
+  padding: 2px;
+}
+.settingsPage .qrimage {
+  border-radius: 5px;
+}
+.settingsPage .cardName {
+  font-size: 7px;
+}
+.settingsPage .cardCompany {
+  font-size: 6px;
+}
+.settingsPage .cardPosition {
+  font-size: 5px;
+}
+.logout {
+  margin-top: 10px;
+}

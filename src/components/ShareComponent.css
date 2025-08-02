@@ -1,0 +1,43 @@
+.shareDialog {
+  padding: 15px;
+  padding-top: 0px;
+}
+.shareDialog .header {
+  margin-bottom: 10px;
+}
+.copyWrapper {
+  display: flex;
+  justify-content: space-between;
+  border: solid thin #ccc;
+  background: #cccccc24;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+.copyText {
+  text-align: right;
+  width: 50px;
+  font-size: 12px;
+}
+.copiedText {
+  text-align: right;
+  width: 50px;
+  font-size: 12px;
+  color: green;
+}
+.userLink {
+  flex-grow: 1;
+  font-size: 12px;
+}
+.urlLink {
+  flex-grow: 1;
+}
+.shareLinkWrapper {
+  color: black;
+  display: flex;
+  font-weight: lighter;
+}
+.shareIcon {
+  width: 40px;
+  display: inline-block;
+  vertical-align: top;
+}

@@ -1,0 +1,12 @@
+.welcomeCard {
+  height: 200px;
+  background: #5f49f2;
+  border-radius: 20px;
+  color: white;
+  padding: 15px;
+}
+.qrCode {
+  background: white;
+  border-radius: 10px;
+  padding: 5px;
+}

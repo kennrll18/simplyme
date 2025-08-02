@@ -1,0 +1,21 @@
+.RadioGroup .container {
+  display: flex;
+  flex-direction: column;
+}
+.customizeCardPage .radioItem {
+  border-bottom: solid thin #ccc;
+  padding: 2px 10px;
+  margin: 0px 0px 0px 10px;
+  height: 40px;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  display: flex;
+}
+.customizeCardPage .label {
+  font-size: 14px;
+}
+.customizeCardPage .footlabel {
+  margin-left: 10px;
+  color: gray;
+  font-size: 10px;
+}

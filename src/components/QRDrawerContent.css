@@ -1,0 +1,16 @@
+.avatarWrapper {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+.actionButton {
+  font-size: 10px !important;
+  width: 90%;
+}
+.aboutSection {
+  margin-top: 40px;
+}
+
+.socialsSection .tikTokIcon {
+  height: 24px;
+}
